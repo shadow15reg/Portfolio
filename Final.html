@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reginald Marley Portfolio</title>
+  <meta name="description" content="Reginald Marley's futuristic portfolio showcasing web development projects and creative coding skills.">
+  <style>
+    body { margin: 0; font-family: 'Arial', sans-serif; background: #0a0a0f; color: #e0e0ff; overflow-x: hidden; scroll-behavior: smooth; }
+    header { padding: 40px; text-align: center; font-size: 3rem; letter-spacing: 2px; text-shadow: 0 0 20px #5efcff, 0 0 40px #5efcff, 0 0 60px #5efcff; }
+    nav { position: sticky; top: 0; background: #0a0a0f; display: flex; justify-content: center; gap: 40px; padding: 15px 0; border-bottom: 1px solid #5efcff33; z-index: 100; }
+    nav a { color: #5efcff; text-decoration: none; font-weight: bold; font-size: 1.1rem; padding: 5px 10px; transition: all 0.3s ease; text-shadow: 0 0 5px #5efcff; }
+    nav a:hover { text-shadow: 0 0 15px #5efcff, 0 0 25px #5efcff; transform: scale(1.1); }
+    .hero { position: relative; height: 70vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: linear-gradient(135deg, #0a0a0f, #1a1a2f); overflow: hidden; }
+    .particle { position: absolute; width: 5px; height: 5px; background: #5efcff; border-radius: 50%; opacity: 0.7; animation: float 10s linear infinite; }
+    @keyframes float { 0% { transform: translateY(0) translateX(0); } 50% { transform: translateY(-500px) translateX(100px); } 100% { transform: translateY(0) translateX(0); } }
+    .hero h1, .hero p, .hero button { position: relative; z-index: 1; opacity: 0; transform: translateY(20px); transition: opacity 1s ease, transform 1s ease; }
+    .hero.show h1 { transition-delay: 0s; opacity:1; transform: translateY(0); }
+    .hero.show p { transition-delay: 0.3s; opacity:1; transform: translateY(0); }
+    .hero.show button { transition-delay: 0.6s; opacity:1; transform: translateY(0); }
+    section { padding: 40px; max-width: 1000px; margin: auto; opacity: 0; transform: translateY(30px); transition: opacity 1s ease, transform 1s ease; }
+    section.show { opacity: 1; transform: translateY(0); }
+    .glow-box { border: 1px solid #5efcff; padding: 20px; margin-top: 20px; border-radius: 10px; box-shadow: 0 0 15px #5efcff33; transition: all 0.3s ease; }
+    .glow-box:hover { box-shadow: 0 0 30px #5efcff; transform: translateY(-5px); }
+    .projects-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 20px; }
+    .project-card { background: #111122; border-radius: 10px; overflow: hidden; box-shadow: 0 0 15px #5efcff33; transition: transform 0.3s, box-shadow 0.3s; cursor: pointer; position: relative; }
+    .project-card img { width: 100%; height: 150px; object-fit: cover; transition: transform 0.3s; }
+    .project-card:hover img { transform: scale(1.05); }
+    .project-card h3 { margin: 15px 20px 5px 20px; color: #5efcff; }
+    .project-card p { margin: 0 20px 15px 20px; color: #c0c0ff; }
+    .project-card .overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(94, 252, 255, 0.2); opacity: 0; display: flex; justify-content: center; align-items: center; font-size: 1.2rem; color: #0a0a0f; font-weight: bold; transition: opacity 0.3s ease; border-radius: 10px; }
+    .project-card:hover .overlay { opacity: 1; }
+    .project-card .btn { display: block; width: 80%; margin: 10px auto 20px auto; padding: 10px; background: #5efcff; color: #0a0a0f; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; text-align: center; text-decoration: none; transition: all 0.3s ease; }
+    .project-card .btn:hover { background: #39c3e6; box-shadow: 0 0 15px #5efcff; transform: scale(1.05); }
+    .contact-form { max-width: 600px; margin: 40px auto; padding: 20px; border: 1px solid #5efcff; border-radius: 10px; box-shadow: 0 0 15px #5efcff33; }
+    .contact-form h2 { text-align: center; color: #5efcff; }
+    .contact-form input, .contact-form textarea { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #5efcff; border-radius: 5px; background: #111122; color: #e0e0ff; }
+    .contact-form button { width: 100%; padding: 10px; background: #5efcff; color: #0a0a0f; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; transition: all 0.3s ease; }
+    .contact-form button:hover { background: #39c3e6; box-shadow: 0 0 15px #5efcff; transform: scale(1.05); }
+    .form-message { text-align: center; margin-top: 10px; font-weight: bold; color: #5efcff; }
+    footer { background: #0a0a0f; border-top: 1px solid #5efcff33; text-align: center; padding: 20px; margin-top: 40px; color: #5efcff; text-shadow: 0 0 5px #5efcff; }
+    footer a { color: #5efcff; margin: 0 10px; text-decoration: none; transition: all 0.3s ease; }
+    footer a:hover { text-shadow: 0 0 15px #5efcff, 0 0 25px #5efcff; transform: scale(1.1); }
+    .glow-btn { display: inline-block; margin: 20px 0; padding: 12px 25px; background: linear-gradient(45deg, #5efcff, #39c3e6); color: #0a0a0f; font-weight: bold; text-decoration: none; border-radius: 8px; box-shadow: 0 0 15px #5efcff; transition: all 0.3s ease; text-align: center; }
+    .glow-btn:hover { transform: scale(1.1); box-shadow: 0 0 30px #5efcff, 0 0 50px #39c3e6; }
+    @media (max-width: 600px) { .projects-container { grid-template-columns: 1fr; } nav { flex-direction: column; gap: 10px; } }
+  </style>
+</head>
+<body>
+  <header>Reginald Marley Portfolio</header>
+
+  <nav>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <div class="hero">
+    <h1>Reginald Marley</h1>
+    <p>Web Developer & Creative Explorer</p>
+    <button onclick="document.querySelector('#projects').scrollIntoView({ behavior: 'smooth' })">View Projects</button>
+  </div>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <div class="glow-box">
+      <p>Hello! I am passionate about web development, creative coding, and futuristic designs. I enjoy building interactive projects with effects and animations that engage users.</p>
+    </div>
+  </section>
+
+  <section id="services">
+    <h2>Services</h2>
+    <div class="glow-box">
+      <p>I create simple, modern websites and visual designs. If you need a small project built for school, a personal brand, or a friend, feel free to reach out!</p>
+      <ul>
+        <li>✔ Basic websites (1–3 pages)</li>
+        <li>✔ Portfolio or personal pages</li>
+        <li>✔ Website redesigns</li>
+        <li>✔ Simple animations & effects</li>
+      </ul>
+      <a href="https://ko-fi.com/reginaldmarley15" target="_blank" class="glow-btn">Support Me on Ko-fi</a>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="projects-container">
+      <div class="project-card">
+        <img src="https://via.placeholder.com/400x200?text=Project+1" alt="Project 1 Screenshot">
+        <div class="overlay">View Project</div>
+        <h3>Interactive Website</h3>
+        <p>A creative web project demonstrating animations and UI interactions.</p>
+        <a href="#" class="btn" target="_blank">Live Demo</a>
+      </div>
+      <div class="project-card">
+        <img src="https://via.placeholder.com/400x200?text=Project+2" alt="Project 2 Screenshot">
+        <div class="overlay">View Project</div>
+        <h3>Futuristic UI</h3>
+        <p>An interface project with modern effects and dynamic layouts.</p>
+        <a href="#" class="btn" target="_blank">Live Demo</a>
+      </div>
+      <div class="project-card">
+        <img src="https://via.placeholder.com/400x200?text=Project+3" alt="Project 3 Screenshot">
+        <div class="overlay">View Project</div>
+        <h3>Interactive App</h3>
+        <p>An interactive web app demonstrating real-time animations.</p>
+        <a href="#" class="btn" target="_blank">Live Demo</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact-form">
+    <h2>Contact Me</h2>
+    <form id="contactForm" action="https://formspree.io/f/meonekez" method="POST">
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="email" name="email" placeholder="Your Email" required>
+      <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+      <div id="formMessage" class="form-message"></div>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2025 Reginald Marley</p>
+    <p>
+      <a href="https://github.com/">GitHub</a> |
+      <a href="https://linkedin.com/">LinkedIn</a> |
+      <a href="mailto:reginaldmarley15@gmail.com">reginaldmarley15@gmail.com</a>
+    </p>
+  </footer>
+
+  <script>
+    const hero = document.querySelector('.hero');
+    for (let i = 0; i < 50; i++) {
+      const particle = document.createElement('div');
+      particle.classList.add('particle');
+      particle.style.left = Math.random() * window.innerWidth + 'px';
+      particle.style.top = Math.random() * hero.offsetHeight + 'px';
+      particle.style.width = particle.style.height = Math.random() * 4 + 2 + 'px';
+      particle.style.animationDuration = 5 + Math.random() * 10 + 's';
+      hero.appendChild(particle);
+    }
+
+    const sections = document.querySelectorAll('section, .hero');
+    const observer = new IntersectionObserver(entries => { entries.forEach(entry => { if(entry.isIntersecting){ entry.target.classList.add('show'); } }); }, { threshold: 0.2 });
+    sections.forEach(section => observer.observe(section));
+
+    const form = document.getElementById('contactForm');
+    const formMessage = document.getElementById('formMessage');
+    form.addEventListener('submit', async function(e){
+      e.preventDefault();
+      const data = new FormData(form);
+      const response = await fetch(form.action, { method:'POST', body:data, headers:{'Accept':'application/json'} });
+      if(response.ok){ formMessage.textContent = 'Message sent successfully!'; formMessage.style.color = '#5efcff'; form.reset(); }
+      else{ formMessage.textContent = 'Something went wrong. Please try again.'; formMessage.style.color = '#ff5555'; }
+    });
+  </script>
+</body>
+</html>
